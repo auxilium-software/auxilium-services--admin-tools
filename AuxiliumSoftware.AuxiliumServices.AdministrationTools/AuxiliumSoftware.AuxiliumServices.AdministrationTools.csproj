@@ -9,7 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AuxiliumSoftware.AuxiliumServices.Common" Version="3.1.0" />
+		<PackageReference Include="AuxiliumSoftware.AuxiliumServices.Common" Version="3.2.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.18">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
