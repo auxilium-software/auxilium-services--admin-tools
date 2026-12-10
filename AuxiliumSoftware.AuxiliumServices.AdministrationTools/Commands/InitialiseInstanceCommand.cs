@@ -1,4 +1,4 @@
-using AuxiliumSoftware.AuxiliumServices.AdministrationTools.Interaction;
+﻿using AuxiliumSoftware.AuxiliumServices.AdministrationTools.Interaction;
 using AuxiliumSoftware.AuxiliumServices.AdministrationTools.Seeding;
 using AuxiliumSoftware.AuxiliumServices.AdministrationTools.Services;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
@@ -62,7 +62,9 @@ public sealed class InitialiseInstanceCommand(
         summary.AddRow("Domain", Markup.Escape(domain));
         foreach (var (metadata, value) in settingValues)
             summary.AddRow(Markup.Escape(metadata.Name), Markup.Escape(value.ToString() ?? ""));
-        summary.AddRow("IP whitelist", Markup.Escape(string.Join(", ", InstanceSeedDefinition.IpWhitelist.Select(i => i.IpAddress))));
+        summary.AddRow("IP whitelist", InstanceSeedDefinition.IpWhitelist.Count == 0
+            ? "none"
+            : Markup.Escape(string.Join(", ", InstanceSeedDefinition.IpWhitelist.Select(i => i.IpAddress))));
         summary.AddRow("Data enumerators", Markup.Escape(string.Join(", ", InstanceSeedDefinition.DataEnumerators.Select(e => e.CanonicalName))));
         summary.AddRow("Administrator", Markup.Escape($"{adminName} <{adminEmail}>"));
         AnsiConsole.Write(summary);
